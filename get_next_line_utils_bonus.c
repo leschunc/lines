@@ -6,13 +6,13 @@
 /*   By: leschunc <leschunc@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 06:32:28 by leschunc          #+#    #+#             */
-/*   Updated: 2026/12/07 06:32:29 by leschunc         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:17:06 by leschunc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-size_t	len_chr(char *str, char c)
+size_t	len(char *str, char c, bool b_mode)
 {
 	size_t	i;
 
@@ -25,6 +25,8 @@ size_t	len_chr(char *str, char c)
 			return (i + 1);
 		i++;
 	}
+	if (b_mode)
+		return (false);
 	return (i);
 }
 
@@ -54,7 +56,7 @@ char	*update(char *line, char *buf)
 	size_t	buf_s;
 
 	line_s = len_chr(line, '\n');
-	buf_s = len_chr(buf, '\n');
+	buf_s = len(buf, '\n', 0);
 	res = malloc(line_s + buf_s + 1);
 	if (!res)
 		return (res);
@@ -62,23 +64,8 @@ char	*update(char *line, char *buf)
 	cpy(res + line_s, buf, buf_s);
 	res[line_s + buf_s] = 0;
 	free(line);
-	cpy(buf, buf + len_chr(buf, '\n'), len_chr(buf + len_chr(buf, '\n'), 0)
-		+ 1);
+	cpy(buf, buf + len(buf, '\n', 0), len(buf + len(buf, '\n', 0), 0, 0) + 1);
 	return (res);
-}
-
-bool	has_nl(char *str)
-{
-	size_t	i;
-
-	i = 0;
-	while (str[i])
-	{
-		if (str[i] == '\n')
-			return (true);
-		i++;
-	}
-	return (false);
 }
 
 void	free_buf(char **buf)
@@ -87,5 +74,30 @@ void	free_buf(char **buf)
 	{
 		free(*buf);
 		*buf = NULL;
+	}
+}
+
+char	*fill(char **buf_ptr, char *line, int fd)
+{
+	ssize_t	r_size;
+	char	*buf;
+
+	buf = *buf_ptr;
+	while (1)
+	{
+		if (!*buf)
+		{
+			r_size = read(fd, buf, BUFFER_SIZE);
+			if (r_size == -1)
+				return (free(line), free_buf(buf_ptr), NULL);
+			buf[r_size] = 0;
+			if (r_size == 0)
+				return (free_buf(buf_ptr), line);
+		}
+		line = update(line, buf);
+		if (!line)
+			return (free_buf(buf_ptr), NULL);
+		if (len(line, '\n', 1))
+			return (line);
 	}
 }

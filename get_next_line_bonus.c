@@ -6,39 +6,11 @@
 /*   By: leschunc <leschunc@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 07:20:23 by leschunc          #+#    #+#             */
-/*   Updated: 2026/12/07 11:19:09 by leschunc         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:08:23 by leschunc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
-
-static char	*fill(char **buf_ptr, char *line, int fd)
-{
-	ssize_t	r_size;
-	char	*buf;
-
-	buf = *buf_ptr;
-	while (1)
-	{
-		if (!*buf)
-		{
-			r_size = read(fd, buf, BUFFER_SIZE);
-			if (r_size == -1)
-				return (free(line), free_buf(buf_ptr), NULL);
-			buf[r_size] = 0;
-			if (r_size < BUFFER_SIZE)
-			{
-				line = update(line, buf);
-				return (free_buf(buf_ptr), line);
-			}
-		}
-		line = update(line, buf);
-		if (!line)
-			return (free_buf(buf_ptr), NULL);
-		if (has_nl(line))
-			return (line);
-	}
-}
 
 char	*get_next_line(int fd)
 {
