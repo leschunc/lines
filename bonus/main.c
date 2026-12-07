@@ -182,3 +182,53 @@
 // 	g_cap = 0;
 // 	return (0);
 // }
+
+
+#include <stdio.h>
+#include <fcntl.h>
+#include "get_next_line_bonus.h"
+
+/*
+
+    this leak is dedicated to mju-ferr
+    please do not hate it
+
+    20 20 20 20 67 65 74 5F 6E 65 78 74 5F 6C 69 6E 65 28 46 52 45 45 5F 42
+    55 46 20 7C 20 66 64 31 29 3B 0A 20 20 20 20 67 65 74 5F 6E 65 78 74 5F
+    6C 69 6E 65 28 46 52 45 45 5F 42 55 46 20 7C 20 66 64 32 29 3B 0A
+
+*/
+
+int main()
+{
+	int fd1 = open("get_next_line_bonus.c", O_RDONLY);
+	int fd2 = open("get_next_line_utils_bonus.c", O_RDONLY);
+
+	if (fd1 == -1)
+		write(2, "error\n", 6);
+	if (fd2 == -1)
+		write(2, "error\n", 6);
+
+	char *line = NULL;
+
+	int i = 11;
+	while (1)
+	{
+		if (i-- == 0) break ;
+		line = get_next_line(fd1);
+		if (!line)
+			break;
+		printf("%s", line);
+		free(line);
+		line = get_next_line(fd2);
+		if (!line)
+			break;
+		printf("%s", line);
+		free(line);
+	}
+
+    get_next_line(FREE_BUF | fd1);
+    get_next_line(FREE_BUF | fd2);
+
+	return 0;
+}
