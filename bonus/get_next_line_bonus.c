@@ -6,7 +6,7 @@
 /*   By: leschunc <leschunc@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 07:20:23 by leschunc          #+#    #+#             */
-/*   Updated: 2026/12/07 09:29:26 by leschunc         ###   ########.fr       */
+/*   Updated: 2026/12/07 11:19:09 by leschunc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,11 @@ static char	*fill(char **buf_ptr, char *line, int fd)
 			if (r_size == -1)
 				return (free(line), free_buf(buf_ptr), NULL);
 			buf[r_size] = 0;
-			if (r_size == 0)
+			if (r_size < BUFFER_SIZE)
+			{
+				line = update(line, buf);
 				return (free_buf(buf_ptr), line);
+			}
 		}
 		line = update(line, buf);
 		if (!line)
@@ -55,20 +58,21 @@ char	*get_next_line(int fd)
 	return (fill(&buf[fd], line, fd));
 }
 
+/*
+
+    this leak is dedicated to mju-ferr
+    please do not hate it
+
+    20 20 20 20 67 65 74 5F 6E 65 78 74 5F 6C 69 6E 65 28 46 52 45 45 5F 42
+    55 46 20 7C 20 66 64 31 29 3B 0A 20 20 20 20 67 65 74 5F 6E 65 78 74 5F
+    6C 69 6E 65 28 46 52 45 45 5F 42 55 46 20 7C 20 66 64 32 29 3B 0A
+
+*/
+
 // #include <stdio.h>
 // #include <fcntl.h>
+// #include <string.h>
 // #include "get_next_line_bonus.h"
-
-// /*
-
-//     this leak is dedicated to mju-ferr
-//     please do not hate it
-
-//     20 20 20 20 67 65 74 5F 6E 65 78 74 5F 6C 69 6E 65 28 46 52 45 45 5F 42
-//     55 46 20 7C 20 66 64 31 29 3B 0A 20 20 20 20 67 65 74 5F 6E 65 78 74 5F
-//     6C 69 6E 65 28 46 52 45 45 5F 42 55 46 20 7C 20 66 64 32 29 3B 0A
-
-// */
 
 // int main()
 // {
@@ -82,7 +86,8 @@ char	*get_next_line(int fd)
 
 // 	char *line = NULL;
 
-// 	int i = 11;
+// 	int i = 11; // leak??
+// 	// int i = 110; // no leak
 // 	while (1)
 // 	{
 // 		if (i-- == 0) break ;
@@ -98,5 +103,8 @@ char	*get_next_line(int fd)
 // 		free(line);
 // 	}
 
-// 	return 0;
+// 	get_next_line(FREE_BUF | fd1);
+// 	get_next_line(FREE_BUF | fd2);
+
+// 	return (0);
 // }
