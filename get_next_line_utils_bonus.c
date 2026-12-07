@@ -6,7 +6,7 @@
 /*   By: leschunc <leschunc@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 06:32:28 by leschunc          #+#    #+#             */
-/*   Updated: 2026/12/07 13:17:06 by leschunc         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:32:23 by leschunc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ char	*update(char *line, char *buf)
 	size_t	line_s;
 	size_t	buf_s;
 
-	line_s = len_chr(line, '\n');
+	line_s = len(line, '\n', 0);
 	buf_s = len(buf, '\n', 0);
 	res = malloc(line_s + buf_s + 1);
 	if (!res)

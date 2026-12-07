@@ -6,7 +6,7 @@
 /*   By: leschunc <leschunc@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 07:20:23 by leschunc          #+#    #+#             */
-/*   Updated: 2026/12/07 13:08:23 by leschunc         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:36:18 by leschunc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,12 +41,12 @@ char	*get_next_line(int fd)
 
 */
 
-// #include <stdio.h>
-// #include <fcntl.h>
-// #include <string.h>
 // #include "get_next_line_bonus.h"
+// #include <fcntl.h>
+// #include <stdio.h>
+// #include <string.h>
 
-// int main()
+// int	main(void)
 // {
 // 	int fd1 = open("get_next_line_bonus.c", O_RDONLY);
 // 	int fd2 = open("get_next_line_utils_bonus.c", O_RDONLY);
@@ -59,24 +59,21 @@ char	*get_next_line(int fd)
 // 	char *line = NULL;
 
 // 	int i = 11; // leak??
-// 	// int i = 110; // no leak
 // 	while (1)
 // 	{
-// 		if (i-- == 0) break ;
+// 		if (i-- == 0)
+// 			break ;
 // 		line = get_next_line(fd1);
 // 		if (!line)
-// 			break;
+// 			break ;
 // 		printf("%s", line);
 // 		free(line);
 // 		line = get_next_line(fd2);
 // 		if (!line)
-// 			break;
+// 			break ;
 // 		printf("%s", line);
 // 		free(line);
 // 	}
-
-// 	get_next_line(FREE_BUF | fd1);
-// 	get_next_line(FREE_BUF | fd2);
 
 // 	return (0);
 // }
