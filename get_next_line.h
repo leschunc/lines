@@ -6,7 +6,7 @@
 /*   By: leschunc <leschunc@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 06:32:25 by leschunc          #+#    #+#             */
-/*   Updated: 2026/12/07 11:59:51 by leschunc         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:18:50 by leschunc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-// this is a trivial value
+// this is a quasi trivial value
 // the safety of the result is non trivial however
 // do NOT modify
 # define FREE_BUF 0x4000000
