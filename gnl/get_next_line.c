@@ -6,7 +6,7 @@
 /*   By: leschunc <leschunc@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 06:32:21 by leschunc          #+#    #+#             */
-/*   Updated: 2026/12/07 12:01:06 by leschunc         ###   ########.fr       */
+/*   Updated: 2026/12/07 12:19:28 by leschunc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,23 +34,20 @@ char	*get_next_line(int fd)
 // #include <fcntl.h>
 // #include <stdio.h>
 
-// int	main(void)
+// int main()
 // {
-// 	int		fd;
-// 	char	*line;
-// 	int		leak;
+//     int fd = open("main.c", O_RDONLY);
 
-// 	fd = open("main.c", O_RDONLY);
-// 	leak = 3;
-// 	while (1)
-// 	{
-// 		if (leak-- == 0)
-// 			break ;
-// 		line = get_next_line(fd);
-// 		if (!line)
-// 			break ;
-// 		printf("%s", line);
-// 		free(line);
-// 	}
-// 	return (0);
+//     char *line;
+//     int leak = 4;
+//     while (1)
+//     {
+//         if (leak-- == 0) break ;
+//         line = get_next_line(fd);
+//         if (!line) break ;
+//         printf("%s", line);
+//         free(line);
+//     }
+    
+//     return 0;
 // }
