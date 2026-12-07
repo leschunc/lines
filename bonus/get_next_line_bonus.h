@@ -6,7 +6,7 @@
 /*   By: leschunc <leschunc@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 06:32:25 by leschunc          #+#    #+#             */
-/*   Updated: 2026/12/07 07:21:24 by leschunc         ###   ########.fr       */
+/*   Updated: 2026/12/07 08:27:36 by leschunc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@
 // if you are evaluating, please ask about it
 # define P_FD_MAX 20
 
-# define FD_MAX P_FD_MAX
-// # define FD_MAX 1024
+// # define FD_MAX P_FD_MAX
+# define FD_MAX 1024
 
 // this is a trivial value
 // the safety of the result is non trivial however

@@ -6,7 +6,7 @@
 /*   By: leschunc <leschunc@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 07:20:55 by leschunc          #+#    #+#             */
-/*   Updated: 2026/12/07 07:20:56 by leschunc         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:23:23 by leschunc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,10 @@
 //     int fd = open("main.c", O_RDONLY);
 //     char *line;
 
+//     int i = 3;
 //     while (1)
 //     {
+//         if (i-- == 0) break ;
 //         line = get_next_line(fd);
 //         if (!line) break ;
 //         printf("%s", line);

@@ -6,7 +6,7 @@
 /*   By: leschunc <leschunc@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 07:20:23 by leschunc          #+#    #+#             */
-/*   Updated: 2026/12/07 07:20:24 by leschunc         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:22:23 by leschunc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ char	*get_next_line(int fd)
 	char		*line;
 
 	line = NULL;
-	if (fd < 0 || fd & FREE_BUF)
+	if (fd < 0 || fd & FREE_BUF || (fd & ~FREE_BUF) > FD_MAX)
 		return (free_buf(&(buf[fd & ~FREE_BUF])), NULL);
 	if (!buf[fd])
 	{
@@ -62,7 +62,7 @@ char	*get_next_line(int fd)
 // /*
 
 //     this leak is dedicated to mju-ferr
-//     please do not hate
+//     please do not hate it
 
 //     20 20 20 20 67 65 74 5F 6E 65 78 74 5F 6C 69 6E 65 28 46 52 45 45 5F 42
 //     55 46 20 7C 20 66 64 31 29 3B 0A 20 20 20 20 67 65 74 5F 6E 65 78 74 5F
