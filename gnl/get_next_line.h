@@ -6,7 +6,7 @@
 /*   By: leschunc <leschunc@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 06:32:25 by leschunc          #+#    #+#             */
-/*   Updated: 2026/12/07 06:40:48 by leschunc         ###   ########.fr       */
+/*   Updated: 2026/12/07 11:59:51 by leschunc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,10 +29,10 @@
 # endif
 
 char	*get_next_line(int fd);
-size_t	len_chr(char *str, char c);
+size_t	len(char *str, char c, bool bool_mode);
 void	cpy(void *dest, void *src, size_t n);
 char	*update(char *line, char *buf);
-bool	has_nl(char *str);
 void	free_buf(char **buf);
+char	*fill(char **buf_ptr, char *line, int fd);
 
 #endif
