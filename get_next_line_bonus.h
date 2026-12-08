@@ -27,7 +27,7 @@
 // this is a quasi trivial value
 // the safety of the result is non trivial however
 // do NOT modify
-# define FREE_BUF 0x4000000
+# define FREE_BUF 0x40000000
 
 // another trivial value
 // you should be able to pick another
