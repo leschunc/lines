@@ -18,8 +18,10 @@ char	*get_next_line(int fd)
 	char		*line;
 
 	line = NULL;
-	if (fd < 0 || fd & FREE_BUF || (fd & ~FREE_BUF) > FD_MAX)
-		return (free_buf(&(buf[fd & ~FREE_BUF])), NULL);
+	if ((fd & ~FREE_FD_BUF) < 0 || (fd & ~FREE_FD_BUF) > FD_MAX)
+		return (NULL);
+	if (fd & FREE_FD_BUF)
+		return (free_buf(&(buf[fd & ~FREE_FD_BUF])), NULL);
 	if (!buf[fd])
 	{
 		buf[fd] = malloc(BUFFER_SIZE + 1);

@@ -16,23 +16,32 @@
 # include <stdbool.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <sys/resource.h>
 
-// this is not a trivial value
-// if you are evaluating, please ask about it
-# define P_FD_MAX 20
+// this is the hard cap in this architecture
+// there are no allowed functions to the number during runtime
+// POSIX only dictactes minimum 20 or 16 FDS minimum historically
+# define FD_MAX (1 << 20)
 
-# define FD_MAX P_FD_MAX
-// # define FD_MAX 1024
+// frees all internal buffers, when usage is over
+# define FREE_ALL (1 << 26)
+// same as above but will return one last line
+# define LAST_USE_ALL (1 << 25)
 
-// this is a quasi trivial value
-// the safety of the result is non trivial however
-// do NOT modify
-# define FREE_BUF 0x40000000
+// will give another line and will free
+# define LAST_LINE_FD (1 << 28)
+// will free the internal buffer of given file descriptor
+# define FREE_FD_BUF (1 << 27)
 
-// another trivial value
-// you should be able to pick another
+// realistic limits hardcaps
+// reasoning: larger numbers require 
+// more sofisticated multiplexing for performance
+// one extra bit right of sign to avoid accidental frees
+# define RIGHT_RIGHT_SIGN (1 << 29)
+# define HARD_CAP_EXTRA (1 << 21)
+
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 21
+#  define BUFFER_SIZE 80
 # endif
 
 char	*get_next_line(int fd);
